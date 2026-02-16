@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.claude-sync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/chenzewei/Documents/study/cron-sync-script/claude-sync.sh</string>
+        <string>sync</string>
+    </array>
+
+    <!-- 定时执行：每天 9:00 和 21:00 -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Hour</key>
+            <integer>9</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>21</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+    </array>
+
+    <!-- 标准输出和错误日志 -->
+    <key>StandardOutPath</key>
+    <string>/Users/chenzewei/.claude-sync-logs/launchd-stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/chenzewei/.claude-sync-logs/launchd-stderr.log</string>
+
+    <!-- 环境变量 -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/chenzewei</string>
+    </dict>
+
+    <!-- 即使失败也继续运行 -->
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
